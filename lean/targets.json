@@ -24,6 +24,30 @@
           "value": "凸性将约束优化后度量在态混合时的取值。原文第 V.D 节以凸性为假设，将所提出的二可分态上界推广到跨三个二分割的混合态。"
         }
       },
+      "review": {
+        "boundary_cases": "The weight normalization makes the empty index type inadmissible. Singleton mixtures give equality, zero weights are allowed and density matrices can have deficient rank.",
+        "correspondence": {
+          "conclusion": "The measure of the finite weighted matrix sum is at most the weighted sum of the component measures. A strict reverse inequality on an admissible family refutes the one frozen proposition.",
+          "correspondence": "The README and Lean agree on the three-qubit product basis, A/B/C order, factor one half, the signed correlator indices 111, 122, 212 and 221, and the direction of the inequality. The Chinese and English publication content express the same hypotheses and definition.",
+          "definitions": "Page 2 gives the Pauli spin and trace convention, and § V.B, Eqs. (27), (28) and (30), gives the signed four-correlator expression and the half supremum over three independent local orthonormal pairs. Target.lean encodes the same operators, real correlators, modulus and supremum.",
+          "hypotheses": "The source mixes density operators on three qubits with nonnegative real coefficients of total weight one. In Lean each component has positive semidefinite matrix and trace one and is indexed by an arbitrary Fin n.",
+          "reviewer": "site-review-ASPuEbr4_-sK0w--tiuYUImUooRRxKLccsi46UWuce0",
+          "scope": "This is the authors’ conjecture for the optimized three-qubit functional. The single-cut sharp bound in Eq. (37), the unconditional mixed biseparable threshold and the convex-roof LOCC question have their own source coordinates.",
+          "source_statement": "Proposition 4 (P6) in § V.D, page 7, asks for global convexity of Eq. (30) on three-qubit states. The paragraph below explicitly requests a proof or refutation. Section VIII and Appendix D repeat this question."
+        },
+        "dependencies": "The exact target imports Mathlib for complex matrices, positive semidefiniteness, trace, Kronecker product, Euclidean orthonormality, real sSup and finite sums. The final proposition makes no appeal to an upstream theorem or a numerical certificate.",
+        "domains": "The state space uses complex 8-by-8 matrices and the three local frame spaces use real Euclidean 3-space. Each state family and set of weights has the same finite index type.",
+        "evidence": {
+          "audit_sha256": "2e1f1332e67140841833847f93e9eab592d77895b754943298f4e2e61657636d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "37054935d876250500bff07d05be12722191c34cd2d68dd43e2c8f881e90a71d"
+        },
+        "nonvacuity": "The normalized identity I₈/8 is a density matrix and may be given weight one. Two states can also be combined with weights one half. Standard coordinate pairs at all three sites witness a nonempty optimization set, and the state and observable conditions bound every modulus by two.",
+        "preparer": "site-publication-35ed559dae6a14a13591f78cda620b4d9e1e0b1d",
+        "reviewer": "site-review-ASPuEbr4_-sK0w--tiuYUImUooRRxKLccsi46UWuce0",
+        "source_sha256": "a65f2124753220302531f8bae5e645c7534b06da478f9b659799e5ad0a1d8f42",
+        "target_digest": "7b0de612d82117e213a8070b346186e75ce74548c62449725fb2f115cbb1f6a4"
+      },
       "source": {
         "authors": [
           "Shengjun Wu",
@@ -36,7 +60,7 @@
         "revision": "35ed559dae6a14a13591f78cda620b4d9e1e0b1d",
         "sha256": "a65f2124753220302531f8bae5e645c7534b06da478f9b659799e5ad0a1d8f42"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b0de612d82117e213a8070b346186e75ce74548c62449725fb2f115cbb1f6a4"
     }
   }

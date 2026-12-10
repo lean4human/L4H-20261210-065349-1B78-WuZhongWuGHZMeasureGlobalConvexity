@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H=(\\mathbb{C}^2)^{\\otimes 3}$ and let $\\rho$ be a density matrix on $H$.",
+      "id": "three-qubit-domain",
+      "lean_fragment": "abbrev WZWGHZ.Qubit := Fin 2\nabbrev WZWGHZ.ThreeQubits := Fin 2 × (Fin 2 × Fin 2)\nabbrev WZWGHZ.Direction := Fin 3 → ℝ\n\ndef WZWGHZ.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$u=(u_x,u_y,u_z)\\in\\mathbb{R}^3$, put $\\sigma_u=u_xX+u_yY+u_zZ$, where $X,Y,Z$ are the Pauli matrices.",
+      "id": "pauli-spin",
+      "lean_fragment": "noncomputable def WZWGHZ.spin (a : WZWGHZ.Direction) :\n    Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ :=\n  let r : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 (fun i => 2 * a i)\n  let t : ℝ := 0\n  !![((t + r 2 : ℝ) : ℂ) / 2, ((r 0 : ℂ) - (r 1 : ℂ) * Complex.I) / 2;\n     ((r 0 : ℂ) + (r 1 : ℂ) * Complex.I) / 2, ((t - r 2 : ℝ) : ℂ) / 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT_\\rho(u,v,w)=\\operatorname{Re}\\operatorname{tr}\\!\\left[(\\sigma_u\\otimes\\sigma_v\\otimes\\sigma_w)\\rho\\right].\n$$",
+      "id": "three-body-correlator",
+      "lean_fragment": "noncomputable def WZWGHZ.expect {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ A : Matrix n n ℂ) : ℝ :=\n  (Matrix.trace (A * ρ)).re\n\nnoncomputable def WZWGHZ.observable (a b c : WZWGHZ.Direction) :\n    Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ :=\n  WZWGHZ.spin a ⊗ₖ (WZWGHZ.spin b ⊗ₖ WZWGHZ.spin c)\n\nnoncomputable def WZWGHZ.E (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ)\n    (a b c : WZWGHZ.Direction) : ℝ :=\n  WZWGHZ.expect ρ (WZWGHZ.observable a b c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose ordered orthonormal pairs $a=(a_1,a_2)$, $b=(b_1,b_2)$ and $c=(c_1,c_2)$ in $\\mathbb{R}^3$ independently, one at each qubit. Set",
+      "id": "independent-local-frames",
+      "lean_fragment": "def WZWGHZ.values (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ) : Set ℝ :=\n  {v | ∃ a₁ a₂ b₁ b₂ c₁ c₂,\n    Orthonormal ℝ (![WithLp.toLp 2 a₁, WithLp.toLp 2 a₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 b₁, WithLp.toLp 2 b₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 c₁, WithLp.toLp 2 c₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    v = |WZWGHZ.Istar ρ a₁ a₂ b₁ b₂ c₁ c₂|}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I^\\star(a,b,c;\\rho)\n&=T_\\rho(a_1,b_1,c_1)\\\\\n&\\quad-T_\\rho(a_1,b_2,c_2)\\,T_\\rho(a_2,b_1,c_2)\\,T_\\rho(a_2,b_2,c_1),\\\\",
+      "id": "signed-functional",
+      "lean_fragment": "noncomputable def WZWGHZ.Istar (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ)\n    (a₁ a₂ b₁ b₂ c₁ c₂ : WZWGHZ.Direction) : ℝ :=\n  WZWGHZ.E ρ a₁ b₁ c₁ -\n    WZWGHZ.E ρ a₁ b₂ c₂ * WZWGHZ.E ρ a₂ b₁ c₂ * WZWGHZ.E ρ a₂ b₂ c₁",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_{\\mathrm{GHZ}}(\\rho)&=\\tfrac12\\sup_{a,b,c}\\left|I^\\star(a,b,c;\\rho)\\right|.\n\\end{aligned}\n$$\nThe supremum runs over all such triples of pairs.",
+      "id": "frame-optimized-measure",
+      "lean_fragment": "noncomputable def WZWGHZ.EGHZ (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ) : ℝ :=\n  (1 / 2) * sSup (WZWGHZ.values ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $\\rho_i$ is a positive semidefinite operator on $H$ with $\\operatorname{tr}(\\rho_i)=1$.",
+      "id": "density-hypothesis",
+      "lean_fragment": "    (∀ i, WZWGHZ.IsDensity (ρ i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "hold for every finite family of three-qubit density matrices $\\rho_i$ and every choice of weights $p_i\\ge 0$ with $\\sum_i p_i=1$?",
+      "id": "finite-mixture-hypotheses",
+      "lean_fragment": "  ∀ (n : ℕ) (p : Fin n → ℝ)\n    (ρ : Fin n → Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ),\n    (∀ i, WZWGHZ.IsDensity (ρ i)) →\n    (∀ i, 0 ≤ p i) →\n    (∑ i, p i) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inequality\n$$\nE_{\\mathrm{GHZ}}\\!\\left(\\sum_i p_i\\rho_i\\right)\n\\le \\sum_i p_i E_{\\mathrm{GHZ}}(\\rho_i)\n$$\nhold for every finite family of three-qubit density matrices $\\rho_i$ and every choice of weights $p_i\\ge 0$ with $\\sum_i p_i=1$? Prove the inequality or give a counterexample.",
+      "id": "convexity-and-polarity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Fin n → ℝ)\n    (ρ : Fin n → Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ),\n    (∀ i, WZWGHZ.IsDensity (ρ i)) →\n    (∀ i, 0 ≤ p i) →\n    (∑ i, p i) = 1 →\n    WZWGHZ.EGHZ (∑ i, p i • ρ i) ≤ ∑ i, p i * WZWGHZ.EGHZ (ρ i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35ed559dae6a14a13591f78cda620b4d9e1e0b1d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the authors’ inequality for all finite convex combinations of three-qubit density matrices. Its definitions give each party an independent ordered orthonormal pair and optimize separately at each state.",
+      "credit": "Shengjun Wu, Kaichen Zhong and Jeffery Wu defined the optimized measure in Eq. (30) and conjectured its convexity in Proposition 4 (P6) of arXiv:2605.02876v3. Appendix D reports numerical evidence and leaves a general proof or counterexample open.",
+      "motivation": "The optimized GHZ measure quantifies GHZ-type three-qubit correlations. Global convexity would control its value under mixing and would supply the convexity step in the paper’s conditional GME witness.",
+      "statement": "Let $H=(\\mathbb{C}^2)^{\\otimes 3}$ and let $\\rho$ be a density matrix on $H$. For $u=(u_x,u_y,u_z)\\in\\mathbb{R}^3$, put $\\sigma_u=u_xX+u_yY+u_zZ$, where $X,Y,Z$ are the Pauli matrices. Define the three-qubit correlator\n$$\nT_\\rho(u,v,w)=\\operatorname{Re}\\operatorname{tr}\\!\\left[(\\sigma_u\\otimes\\sigma_v\\otimes\\sigma_w)\\rho\\right].\n$$\nChoose ordered orthonormal pairs $a=(a_1,a_2)$, $b=(b_1,b_2)$ and $c=(c_1,c_2)$ in $\\mathbb{R}^3$ independently, one at each qubit. Set\n$$\n\\begin{aligned}\nI^\\star(a,b,c;\\rho)\n&=T_\\rho(a_1,b_1,c_1)\\\\\n&\\quad-T_\\rho(a_1,b_2,c_2)\\,T_\\rho(a_2,b_1,c_2)\\,T_\\rho(a_2,b_2,c_1),\\\\\nE_{\\mathrm{GHZ}}(\\rho)&=\\tfrac12\\sup_{a,b,c}\\left|I^\\star(a,b,c;\\rho)\\right|.\n\\end{aligned}\n$$\nThe supremum runs over all such triples of pairs.\n\nDoes the inequality\n$$\nE_{\\mathrm{GHZ}}\\!\\left(\\sum_i p_i\\rho_i\\right)\n\\le \\sum_i p_i E_{\\mathrm{GHZ}}(\\rho_i)\n$$\nhold for every finite family of three-qubit density matrices $\\rho_i$ and every choice of weights $p_i\\ge 0$ with $\\sum_i p_i=1$? Prove the inequality or give a counterexample.",
+      "title": "Global convexity of the Greenberger–Horne–Zeilinger (GHZ) measure"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了任意有限族三量子比特密度矩阵及其任意凸组合上的不等式。定义在三方独立选取的有序标准正交向量对上取上确界，对每个态分别求值。",
+      "credit": "Shengjun Wu、Kaichen Zhong 与 Jeffery Wu 在 arXiv:2605.02876v3 式 (30) 定义优化后的度量，并在命题 4 (P6) 提出全局凸性猜想。附录 D 报告了数值证据，并将一般性证明或反例列为开放问题。",
+      "motivation": "优化后的 GHZ 度量刻画三量子比特的 GHZ 型关联。全局凸性将控制该度量在混合下的取值，并为论文中依赖凸性的真正多体纠缠见证提供所需的一步。",
+      "statement": "设 $H=(\\mathbb{C}^2)^{\\otimes 3}$，$\\rho$ 是 $H$ 上的密度矩阵。对 $u=(u_x,u_y,u_z)\\in\\mathbb{R}^3$，令 $\\sigma_u=u_xX+u_yY+u_zZ$，其中 $X,Y,Z$ 是泡利矩阵。定义三量子比特关联量\n$$\nT_\\rho(u,v,w)=\\operatorname{Re}\\operatorname{tr}\\!\\left[(\\sigma_u\\otimes\\sigma_v\\otimes\\sigma_w)\\rho\\right].\n$$\n在三个量子比特处分别独立选取 $\\mathbb{R}^3$ 中的有序标准正交向量对 $a=(a_1,a_2)$、$b=(b_1,b_2)$ 和 $c=(c_1,c_2)$。令\n$$\n\\begin{aligned}\nI^\\star(a,b,c;\\rho)\n&=T_\\rho(a_1,b_1,c_1)\\\\\n&\\quad-T_\\rho(a_1,b_2,c_2)\\,T_\\rho(a_2,b_1,c_2)\\,T_\\rho(a_2,b_2,c_1),\\\\\nE_{\\mathrm{GHZ}}(\\rho)&=\\tfrac12\\sup_{a,b,c}\\left|I^\\star(a,b,c;\\rho)\\right|.\n\\end{aligned}\n$$\n上确界遍取这三组向量对的所有允许选择。\n\n对于任意有限族三量子比特密度矩阵 $\\rho_i$ 和任意满足 $p_i\\ge 0$、$\\sum_i p_i=1$ 的权重，下列不等式是否恒成立？\n$$\nE_{\\mathrm{GHZ}}\\!\\left(\\sum_i p_i\\rho_i\\right)\n\\le \\sum_i p_i E_{\\mathrm{GHZ}}(\\rho_i).\n$$\n请证明该不等式或给出反例。",
+      "title": "Greenberger–Horne–Zeilinger（GHZ）度量的全局凸性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065349-1B78-WuZhongWuGHZMeasureGlobalConvexity",
+  "review_scope": {
+    "boundary_cases": "The weight normalization makes the empty index type inadmissible. Singleton mixtures give equality, zero weights are allowed and density matrices can have deficient rank.",
+    "correspondence": {
+      "conclusion": "The measure of the finite weighted matrix sum is at most the weighted sum of the component measures. A strict reverse inequality on an admissible family refutes the one frozen proposition.",
+      "correspondence": "The README and Lean agree on the three-qubit product basis, A/B/C order, factor one half, the signed correlator indices 111, 122, 212 and 221, and the direction of the inequality. The Chinese and English publication content express the same hypotheses and definition.",
+      "definitions": "Page 2 gives the Pauli spin and trace convention, and § V.B, Eqs. (27), (28) and (30), gives the signed four-correlator expression and the half supremum over three independent local orthonormal pairs. Target.lean encodes the same operators, real correlators, modulus and supremum.",
+      "hypotheses": "The source mixes density operators on three qubits with nonnegative real coefficients of total weight one. In Lean each component has positive semidefinite matrix and trace one and is indexed by an arbitrary Fin n.",
+      "reviewer": "site-review-ASPuEbr4_-sK0w--tiuYUImUooRRxKLccsi46UWuce0",
+      "scope": "This is the authors’ conjecture for the optimized three-qubit functional. The single-cut sharp bound in Eq. (37), the unconditional mixed biseparable threshold and the convex-roof LOCC question have their own source coordinates.",
+      "source_statement": "Proposition 4 (P6) in § V.D, page 7, asks for global convexity of Eq. (30) on three-qubit states. The paragraph below explicitly requests a proof or refutation. Section VIII and Appendix D repeat this question."
+    },
+    "dependencies": "The exact target imports Mathlib for complex matrices, positive semidefiniteness, trace, Kronecker product, Euclidean orthonormality, real sSup and finite sums. The final proposition makes no appeal to an upstream theorem or a numerical certificate.",
+    "domains": "The state space uses complex 8-by-8 matrices and the three local frame spaces use real Euclidean 3-space. Each state family and set of weights has the same finite index type.",
+    "nonvacuity": "The normalized identity I₈/8 is a density matrix and may be given weight one. Two states can also be combined with weights one half. Standard coordinate pairs at all three sites witness a nonempty optimization set, and the state and observable conditions bound every modulus by two.",
+    "preparer": "site-publication-35ed559dae6a14a13591f78cda620b4d9e1e0b1d",
+    "reviewer": "site-review-ASPuEbr4_-sK0w--tiuYUImUooRRxKLccsi46UWuce0",
+    "source_sha256": "a65f2124753220302531f8bae5e645c7534b06da478f9b659799e5ad0a1d8f42",
+    "target_digest": "7b0de612d82117e213a8070b346186e75ce74548c62449725fb2f115cbb1f6a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shengjun Wu",
+      "Kaichen Zhong",
+      "Jeffery Wu"
+    ],
+    "locator": "arXiv:2605.02876v3, § V.D, Proposition 4 (P6) and the paragraph ending “A proof (or refutation) of global convexity is left open,” p. 7.",
+    "path": "README.md",
+    "prior_credit": "Wu, Zhong and Wu define $E_{\\mathrm{GHZ}}$ in Eq. (30) and conjecture its convexity in Proposition 4 (P6). Appendix D reports numerical evidence for convexity after frame optimization and leaves the general question open.",
+    "revision": "35ed559dae6a14a13591f78cda620b4d9e1e0b1d",
+    "sha256": "a65f2124753220302531f8bae5e645c7534b06da478f9b659799e5ad0a1d8f42"
+  },
+  "source_digest": "a65f2124753220302531f8bae5e645c7534b06da478f9b659799e5ad0a1d8f42",
+  "sources": {
+    "README.md": {
+      "sha256": "a65f2124753220302531f8bae5e645c7534b06da478f9b659799e5ad0a1d8f42"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Kronecker ComplexOrder MatrixOrder\n\nabbrev WZWGHZ.Qubit := Fin 2\nabbrev WZWGHZ.ThreeQubits := Fin 2 × (Fin 2 × Fin 2)\nabbrev WZWGHZ.Direction := Fin 3 → ℝ\n\ndef WZWGHZ.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1\n\n/-- The spin observable nₓ X + nᵧ Y + n_z Z in Bloch coordinates. -/\nnoncomputable def WZWGHZ.spin (a : WZWGHZ.Direction) :\n    Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ :=\n  let r : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 (fun i => 2 * a i)\n  let t : ℝ := 0\n  !![((t + r 2 : ℝ) : ℂ) / 2, ((r 0 : ℂ) - (r 1 : ℂ) * Complex.I) / 2;\n     ((r 0 : ℂ) + (r 1 : ℂ) * Complex.I) / 2, ((t - r 2 : ℝ) : ℂ) / 2]\n\nnoncomputable def WZWGHZ.expect {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ A : Matrix n n ℂ) : ℝ :=\n  (Matrix.trace (A * ρ)).re\n\nnoncomputable def WZWGHZ.observable (a b c : WZWGHZ.Direction) :\n    Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ :=\n  WZWGHZ.spin a ⊗ₖ (WZWGHZ.spin b ⊗ₖ WZWGHZ.spin c)\n\nnoncomputable def WZWGHZ.E (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ)\n    (a b c : WZWGHZ.Direction) : ℝ :=\n  WZWGHZ.expect ρ (WZWGHZ.observable a b c)\n\nnoncomputable def WZWGHZ.Istar (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ)\n    (a₁ a₂ b₁ b₂ c₁ c₂ : WZWGHZ.Direction) : ℝ :=\n  WZWGHZ.E ρ a₁ b₁ c₁ -\n    WZWGHZ.E ρ a₁ b₂ c₂ * WZWGHZ.E ρ a₂ b₁ c₂ * WZWGHZ.E ρ a₂ b₂ c₁\n\ndef WZWGHZ.values (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ) : Set ℝ :=\n  {v | ∃ a₁ a₂ b₁ b₂ c₁ c₂,\n    Orthonormal ℝ (![WithLp.toLp 2 a₁, WithLp.toLp 2 a₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 b₁, WithLp.toLp 2 b₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 c₁, WithLp.toLp 2 c₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    v = |WZWGHZ.Istar ρ a₁ a₂ b₁ b₂ c₁ c₂|}\n\nnoncomputable def WZWGHZ.EGHZ (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ) : ℝ :=\n  (1 / 2) * sSup (WZWGHZ.values ρ)\n\n/-- Proposition 4 (P6) for arbitrary finite mixtures of three-qubit density matrices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Fin n → ℝ)\n    (ρ : Fin n → Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ),\n    (∀ i, WZWGHZ.IsDensity (ρ i)) →\n    (∀ i, 0 ≤ p i) →\n    (∑ i, p i) = 1 →\n    WZWGHZ.EGHZ (∑ i, p i • ρ i) ≤ ∑ i, p i * WZWGHZ.EGHZ (ρ i)\n",
+    "state": "preparing",
+    "target_digest": "7b0de612d82117e213a8070b346186e75ce74548c62449725fb2f115cbb1f6a4"
+  },
+  "target_id": "proposition"
+}
