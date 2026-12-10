@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065349-1B78-WuZhongWuGHZMeasureGlobalConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H=(\\mathbb{C}^2)^{\\otimes 3}$ and let $\\rho$ be a density matrix on $H$. For $u=(u_x,u_y,u_z)\\in\\mathbb{R}^3$, put $\\sigma_u=u_xX+u_yY+u_zZ$, where $X,Y,Z$ are the Pauli matrices. Define the three-qubit correlator\n$$\nT_\\rho(u,v,w)=\\operatorname{Re}\\operatorname{tr}\\!\\left[(\\sigma_u\\otimes\\sigma_v\\otimes\\sigma_w)\\rho\\right].\n$$\nChoose ordered orthonormal pairs $a=(a_1,a_2)$, $b=(b_1,b_2)$ and $c=(c_1,c_2)$ in $\\mathbb{R}^3$ independently, one at each qubit. Set\n$$\n\\begin{aligned}\nI^\\star(a,b,c;\\rho)\n&=T_\\rho(a_1,b_1,c_1)\\\\\n&\\quad-T_\\rho(a_1,b_2,c_2)\\,T_\\rho(a_2,b_1,c_2)\\,T_\\rho(a_2,b_2,c_1),\\\\\nE_{\\mathrm{GHZ}}(\\rho)&=\\tfrac12\\sup_{a,b,c}\\left|I^\\star(a,b,c;\\rho)\\right|.\n\\end{aligned}\n$$\nThe supremum runs over all such triples of pairs.\n\nDoes the inequality\n$$\nE_{\\mathrm{GHZ}}\\!\\left(\\sum_i p_i\\rho_i\\right)\n\\le \\sum_i p_i E_{\\mathrm{GHZ}}(\\rho_i)\n$$\nhold for every finite family of three-qubit density matrices $\\rho_i$ and every choice of weights $p_i\\ge 0$ with $\\sum_i p_i=1$? Prove the inequality or give a counterexample.",
+          "title": "Global convexity of the Greenberger–Horne–Zeilinger (GHZ) measure",
+          "value": "Convexity would control how the optimized measure behaves under mixing. It is the hypothesis used in § V.D to transfer the proposed biseparable ceiling to mixtures across the three bipartitions."
+        },
+        "zh": {
+          "statement": "设 $H=(\\mathbb{C}^2)^{\\otimes 3}$，$\\rho$ 是 $H$ 上的密度矩阵。对 $u=(u_x,u_y,u_z)\\in\\mathbb{R}^3$，令 $\\sigma_u=u_xX+u_yY+u_zZ$，其中 $X,Y,Z$ 是泡利矩阵。定义三量子比特关联量\n$$\nT_\\rho(u,v,w)=\\operatorname{Re}\\operatorname{tr}\\!\\left[(\\sigma_u\\otimes\\sigma_v\\otimes\\sigma_w)\\rho\\right].\n$$\n在三个量子比特处分别独立选取 $\\mathbb{R}^3$ 中的有序标准正交向量对 $a=(a_1,a_2)$、$b=(b_1,b_2)$ 和 $c=(c_1,c_2)$。令\n$$\n\\begin{aligned}\nI^\\star(a,b,c;\\rho)\n&=T_\\rho(a_1,b_1,c_1)\\\\\n&\\quad-T_\\rho(a_1,b_2,c_2)\\,T_\\rho(a_2,b_1,c_2)\\,T_\\rho(a_2,b_2,c_1),\\\\\nE_{\\mathrm{GHZ}}(\\rho)&=\\tfrac12\\sup_{a,b,c}\\left|I^\\star(a,b,c;\\rho)\\right|.\n\\end{aligned}\n$$\n上确界遍取这三组向量对的所有允许选择。\n\n对于任意有限族三量子比特密度矩阵 $\\rho_i$ 和任意满足 $p_i\\ge 0$、$\\sum_i p_i=1$ 的权重，下列不等式是否恒成立？\n$$\nE_{\\mathrm{GHZ}}\\!\\left(\\sum_i p_i\\rho_i\\right)\n\\le \\sum_i p_i E_{\\mathrm{GHZ}}(\\rho_i).\n$$\n请证明该不等式或给出反例。",
+          "title": "Greenberger–Horne–Zeilinger（GHZ）度量的全局凸性",
+          "value": "凸性将约束优化后度量在态混合时的取值。原文第 V.D 节以凸性为假设，将所提出的二可分态上界推广到跨三个二分割的混合态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shengjun Wu",
+          "Kaichen Zhong",
+          "Jeffery Wu"
+        ],
+        "locator": "arXiv:2605.02876v3, § V.D, Proposition 4 (P6) and the paragraph ending “A proof (or refutation) of global convexity is left open,” p. 7.",
+        "path": "README.md",
+        "prior_credit": "Wu, Zhong and Wu define $E_{\\mathrm{GHZ}}$ in Eq. (30) and conjecture its convexity in Proposition 4 (P6). Appendix D reports numerical evidence for convexity after frame optimization and leaves the general question open.",
+        "revision": "35ed559dae6a14a13591f78cda620b4d9e1e0b1d",
+        "sha256": "a65f2124753220302531f8bae5e645c7534b06da478f9b659799e5ad0a1d8f42"
+      },
+      "state": "preparing",
+      "target_digest": "7b0de612d82117e213a8070b346186e75ce74548c62449725fb2f115cbb1f6a4"
+    }
+  }
 }
