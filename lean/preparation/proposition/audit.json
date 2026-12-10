@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Density matrices may be singular, so pure projectors and other rank-deficient states are included. The zero matrix fails the trace-one conjunct.",
+      "clause": "three-qubit-domain",
+      "conclusion": "The domain includes arbitrary mixed three-qubit states. The same matrix space is closed under the finite weighted matrix sum used as the left-hand input.",
+      "definitions": "Fin 2 indexes each qubit basis and Fin 2 × (Fin 2 × Fin 2) indexes their eight tensor basis vectors in party order. The square matrices have complex entries.",
+      "dependencies": "The encoding uses the computational product basis, complex matrices and Mathlib positive semidefiniteness and trace. Changing parenthesization of the tensor basis preserves the represented space.",
+      "hypotheses": "A density operator is positive semidefinite with complex matrix trace equal to one. These are the two conjuncts in WZWGHZ.IsDensity, applied to every component in the final proposition.",
+      "nonvacuity": "The identity matrix divided by eight is positive semidefinite with trace one. Rank-one orthogonal projectors onto unit vectors give additional examples.",
+      "quantifiers": "The state argument ranges over density operators on the entire complex Hilbert space of three qubits. The target uses the same matrix type for every index of every finite input family.",
+      "scope_and_credit": "The notation on page 2 fixes the three-qubit Hilbert space, and Proposition 4 (P6) concerns this same space. The statement covers states throughout it, including entangled states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero direction gives the zero matrix in the linear extension. A direction inside any admitted ordered orthonormal pair has unit norm, as in the source.",
+      "clause": "pauli-spin",
+      "conclusion": "The formula defines the Hermitian spin matrix, with the negative imaginary sign in the upper-right entry and positive sign in the lower-left entry for the Pauli Y contribution.",
+      "definitions": "The entries reduce to u_z and −u_z on the diagonal and u_x − i u_y and u_x + i u_y off the diagonal. This is the standard Pauli combination u_x X + u_y Y + u_z Z.",
+      "dependencies": "The definition uses the Fin 3 coordinate order x, y, z, real coordinates coerced to complex numbers and the distinguished imaginary unit Complex.I.",
+      "hypotheses": "WithLp.toLp supplies the coordinate representation with vector 2u, and the trace parameter is set to zero. The division by two in the entries cancels the coordinate doubling.",
+      "nonvacuity": "The three standard coordinate directions yield X, Y and Z respectively. Any two distinct standard basis vectors provide an admissible local pair.",
+      "quantifiers": "The spin map is defined for each triple of real coordinates. The pair constraints later select unit vectors independently at the three sites where the observable is evaluated.",
+      "scope_and_credit": "The paper gives the spin convention on page 2 before Eq. (1). Extending the same formula to all real directions in Lean leaves its values on the unit directions in Eq. (28) unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero components in spin directions and singular density matrices give ordinary finite matrix traces. Repetitions of a direction across different correlators are allowed at each site.",
+      "clause": "three-body-correlator",
+      "conclusion": "The real part equals the expectation written in Eq. (1) and used in Eq. (28). It supplies the common real correlator T for all four terms of Istar.",
+      "definitions": "WZWGHZ.observable forms the Kronecker product in the product basis, and WZWGHZ.expect takes the real part of the trace of the observable times the density matrix.",
+      "dependencies": "Kronecker product parenthesization agrees with the matrix index type. Evaluation uses matrix multiplication, trace and the real-part map on complex numbers.",
+      "hypotheses": "The spin matrices are Hermitian for real directions, and a positive semidefinite state is Hermitian. Trace cyclicity makes the product trace real on that domain.",
+      "nonvacuity": "For the state projector onto |000⟩ and the z direction at every site, the correlator is one. For the state I₈/8 all such three-spin correlators are zero.",
+      "quantifiers": "For each density matrix and each triple of directions, one direction per site is used. The variables u, v and w correspond in order to parties A, B and C.",
+      "scope_and_credit": "The trace convention is in the notation surrounding Eq. (1) on page 2. Eq. (28) on page 6 identifies the four observables assembled from those local factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An individual pair with repeated directions is excluded by orthonormality. Using the same valid pair at different parties is one permitted choice among many.",
+      "clause": "independent-local-frames",
+      "conclusion": "Each value in the set comes from the absolute value of Istar on one valid frame triple. The set includes each such triple through its six direction witnesses.",
+      "definitions": "Each Fin 2 vector of directions is read as a pair in the real Euclidean space on Fin 3. Orthonormal requires both directions to be unit and mutually orthogonal.",
+      "dependencies": "The conditions use the real Euclidean inner product through WithLp.toLp and Mathlib Orthonormal. There is no cross-party basis choice in the quantifiers.",
+      "hypotheses": "The constraints are exactly the three separate orthonormality conditions. Their role in the proposition is to define the measure evaluated independently at each input state.",
+      "nonvacuity": "Choosing eₓ and eᵧ in that order at all three sites satisfies all three predicates. This construction works for every state argument.",
+      "quantifiers": "The value set existentially ranges over six directions, with one ordered pair at each site. The three orthonormality predicates impose no relation between different sites.",
+      "scope_and_credit": "Section V.B on page 6 explicitly assigns one orthonormal pair to each party. The discussion of Eq. (31) refers to the space of ordered pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a correlator in the product is zero, the cubic term vanishes. The leading correlator retains its sign until the absolute value is taken.",
+      "clause": "signed-functional",
+      "conclusion": "The three correlators following the subtraction sign form one real product, with the same three index patterns as Eq. (27). The absolute value is applied to the resulting difference in the value set.",
+      "definitions": "WZWGHZ.Istar is the 111 correlator minus the product of the 122, 212 and 221 correlators. The notational grouping a, b and c merely packages the six indexed directions.",
+      "dependencies": "This formula depends on the shared WZWGHZ.E evaluator and real subtraction and multiplication. The sign and the site order follow the paper term for term.",
+      "hypotheses": "The independent orthonormal-pair restrictions enter through the admissible value set. The pointwise Istar definition is real-valued on every direction tuple.",
+      "nonvacuity": "With local pairs (z, x) and state |000⟩⟨000| the leading correlator is one and the three product factors are zero. The expression therefore yields one on an admissible tuple.",
+      "quantifiers": "A single state and a single ordered local frame triple enter each evaluation. All four correlators in that evaluation use that same state and their indicated local directions.",
+      "scope_and_credit": "Eq. (27) defines the independent-frame functional on page 6. The order in Eq. (28) identifies the four correlators and the first term of the subtraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition allows the supremum to be zero, as at the maximally mixed state. The least upper bound suffices for this target even when one does not use an optimizer.",
+      "clause": "frame-optimized-measure",
+      "conclusion": "The resulting state functional is exactly Eq. (30), with the factor one half, an absolute value on Istar, and independent optimization over the three local pairs.",
+      "definitions": "WZWGHZ.values is the set of attainable real moduli. WZWGHZ.EGHZ takes its real least upper bound and multiplies by exactly one half outside that operation.",
+      "dependencies": "The relevant operations are the absolute value in WZWGHZ.values and real sSup in WZWGHZ.EGHZ. Positivity and trace one give the physical bounds on all expectations.",
+      "hypotheses": "For a density matrix, unit directions yield spin observables with eigenvalues ±1, so each expectation has magnitude at most one. Thus the admissible moduli are bounded by two.",
+      "nonvacuity": "The three coordinate pairs give an admissible frame triple independently of the state. The resulting set is nonempty and bounded above on the density domain.",
+      "quantifiers": "For every state at which EGHZ is evaluated, the supremum ranges over the full set of frame triples. The mixture and each component receive their own supremum.",
+      "scope_and_credit": "Section V.B, Eq. (30), supplies the optimized quantity. Appendix D explicitly distinguishes it from the modulus obtained by holding a frame triple fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positivity is semidefinite, so zero eigenvalues are permitted. An individual component with weight zero still belongs to the stated family of density matrices.",
+      "clause": "density-hypothesis",
+      "conclusion": "The hypothesis makes the arguments to the right-hand EGHZ terms three-qubit density matrices, and the weighted sum on the left is another density matrix.",
+      "definitions": "WZWGHZ.IsDensity is positivity in the sense of matrix positive semidefiniteness together with Matrix.trace ρ = 1 on the stated complex matrix space.",
+      "dependencies": "Mathlib complex matrix positivity and complex trace carry the two conditions. Closure of the density space under mixing follows from nonnegative scaling, addition and trace linearity.",
+      "hypotheses": "Both positive semidefiniteness and trace one are antecedents via IsDensity. Nonnegative normalized weights then preserve these conditions for the mixed state.",
+      "nonvacuity": "The matrix I₈/8 is a valid choice for every component index and may appear with any allowed normalized weights. Pure three-qubit projectors are valid as well.",
+      "quantifiers": "For every component index i in Fin n, the target requires WZWGHZ.IsDensity applied separately to ρ i. There is no averaging of the individual state conditions.",
+      "scope_and_credit": "The frozen assumptions spell out the density convention implicit in the source notation ρ ∈ S(H) on page 2 and in the states being mixed in Proposition 4 (P6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the sum is zero, so the normalization antecedent excludes the empty family. Singleton mixtures and zero individual weights are allowed.",
+      "clause": "finite-mixture-hypotheses",
+      "conclusion": "These antecedents specialize the universal statement to all finite convex mixtures of arbitrary three-qubit states, including repeated states and zero individual weights.",
+      "definitions": "The Lean finite sum uses the full Fin n index type. In the mixture the real weights act on matrices by scalar multiplication, while on the right they multiply real values.",
+      "dependencies": "The quantification uses Fin n, BigOperators and the real scalar action on complex matrices. All sums are finite, with trace preserved by the normalization.",
+      "hypotheses": "Every component must be a density matrix and every weight is nonnegative. The weights sum to one, exactly as in the English and Chinese descriptions of the mixture.",
+      "nonvacuity": "Take n = 2, weights one half and any two density matrices to obtain a genuine admissible test; taking distinct component states is also permitted.",
+      "quantifiers": "The statement quantifies over every natural n, every real weight function on Fin n and every matrix family on Fin n. Any finite index family can be enumerated this way.",
+      "scope_and_credit": "Proposition 4 (P6) writes the mixture with sums indexed by i. The frozen text spells out the standard finite convex-combination hypothesis and the Lean index type matches it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton case has weight one and gives equality. A violation has the strict reverse inequality for at least one admissible family, by the order on the reals.",
+      "clause": "convexity-and-polarity",
+      "conclusion": "The proposition is oriented with the mixture value less than or equal to the weighted values. A proof establishes that proposition, and a violating family proves its negation.",
+      "definitions": "The left side is EGHZ of the weighted matrix sum and the right side is the real weighted sum of the individual EGHZ values. Each functional evaluation uses Eq. (30).",
+      "dependencies": "The inequality uses the optimized WZWGHZ.EGHZ, together with finite matrix sums and the real order. No estimate for a fixed frame is an assumption of this proposition.",
+      "hypotheses": "The three antecedents enforce density matrices, nonnegative real weights and total weight one. The target adds no product-state, purity or bipartition restriction.",
+      "nonvacuity": "Two component states with weights t and 1 − t for 0 ≤ t ≤ 1 are among the allowed families. They illustrate the targeted tests without settling the universal claim.",
+      "quantifiers": "One inequality is required for every admissible finite family and normalized weight function. There is no selection of a common frame triple in the outer quantifiers.",
+      "scope_and_credit": "Wu, Zhong and Wu state this as a conjecture in Proposition 4 (P6), page 7. Appendix D supplies numerical evidence on optimized values and leaves a general proof or counterexample open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37054935d876250500bff07d05be12722191c34cd2d68dd43e2c8f881e90a71d",
+  "repository": "lean4human/L4H-20261210-065349-1B78-WuZhongWuGHZMeasureGlobalConvexity",
+  "reviewer_operation": "site-review-ASPuEbr4_-sK0w--tiuYUImUooRRxKLccsi46UWuce0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s original statement and assumptions give the full Proposition 4 (P6) question. Its state space and spin traces follow the source notation at Eq. (1), while Eqs. (27), (28) and (30) fix the signed correlators, independent local frames and half supremum. The exact Lean fragments carry every state and weight antecedent and the same finite-mixture inequality. The request covers all finite mixtures and preserves the option to prove or refute the conjecture. The Appendix D violations concern fixed frames, and its numerical values for independently optimized mixtures leave this conjecture open. The neighboring Eq. (37) product-density result and the conditional GME threshold have their own scopes.",
+  "source_digest": "a65f2124753220302531f8bae5e645c7534b06da478f9b659799e5ad0a1d8f42",
+  "target_id": "proposition"
+}
